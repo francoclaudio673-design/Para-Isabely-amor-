@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Isabely ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(45deg,#ff4d6d,#ff8fa3);
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+}
+
+/* carta */
+.carta{
+  background:white;
+  padding:35px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  animation: abrir 1.2s ease;
+}
+
+@keyframes abrir{
+  from{ transform: scale(0.6); opacity:0; }
+  to{ transform: scale(1); opacity:1; }
+}
+
+/* brilho título */
+h2{
+  color:#ff4d6d;
+  animation: brilho 1.5s infinite alternate;
+}
+
+@keyframes brilho{
+  from{ text-shadow:0 0 5px #ff9bb3; }
+  to{ text-shadow:0 0 20px #ff4d6d; }
+}
+
+/* texto */
+#texto{
+  font-size:15px;
+  line-height:1.6;
+  min-height:160px;
+  margin-top:10px;
+}
+
+/* botão */
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* corações */
+.coracao{
+  position:absolute;
+  color:pink;
+  animation:cair linear infinite;
+}
+
+@keyframes cair{
+  from{ transform:translateY(-10vh); }
+  to{ transform:translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+  <h2>Para Isabely Fernandes ❤️</h2>
+
+  <div id="texto"></div>
+
+  <button onclick="tocar()">Tocar nossa música 🎵</button>
+</div>
+
+<audio id="musica">
+  <source src="https://files.catbox.moe/u989k9.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function tocar(){
+  document.getElementById("musica").play();
+}
+
+/* texto digitando */
+const mensagem =
+"Queria que você soubesse que você é a mulher mais incrível do mundo, amor.\n\nEu tenho muito orgulho da mulher que você é, tenho orgulho de você em tudo que você faz.\n\nCada dia mais eu tenho mais certeza que você é a mulher pra minha vida.\n\nEu te amo pra sempre amor ❤️🫵🏻";
+
+let i = 0;
+
+function escrever(){
+  if(i < mensagem.length){
+    document.getElementById("texto").innerHTML +=
+      mensagem[i] === "\n" ? "<br>" : mensagem[i];
+    i++;
+    setTimeout(escrever, 30);
+  }
+}
+
+escrever();
+
+/* corações */
+setInterval(function(){
+  const heart = document.createElement("div");
+  heart.innerHTML = "❤";
+  heart.className = "coracao";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(function(){
+    heart.remove();
+  },6000);
+
+},300);
+</script>
+
+</body>
+</html>
